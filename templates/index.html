@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 20px;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: green;
+            color: white;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 15px;
+        }
+
+        .card {
+            background: #f4f4f4;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📄 AI Resume Analyzer</h1>
+
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+        <input type="file" name="resume" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <hr>
+
+    {% if skills %}
+        <h3>🧠 Skills</h3>
+        {% for s in skills %}
+            <span class="badge">{{ s.name }}</span>
+        {% endfor %}
+    {% endif %}
+
+    {% if matches %}
+        <h3>🎯 Job Matches</h3>
+        {% for m in matches %}
+            <div class="card">
+                {{ m.job }} → {{ m.score }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>
